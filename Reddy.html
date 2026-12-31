@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="te"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>365-Day Savings Challenge 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6e9ed;font-family:Inter,system-ui,-apple-system,sans-serif;color:#1a1d21}
+.app{max-width:1150px;margin:16px auto;background:#f6f7f8;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+header{background:#fff;padding:18px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3e5e8;gap:10px;flex-wrap:wrap}
+header h1{font-size:24px;margin:0;font-weight:600}
+.hr{display:flex;align-items:center;gap:12px}
+.bell{position:relative;background:none;border:0;font-size:22px;cursor:pointer;padding:0}
+.bell b{position:absolute;top:0;right:0;width:8px;height:8px;background:#e5484d;border-radius:50%}
+.avatar{width:38px;height:38px;border-radius:50%;background:#6b6f8f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;cursor:pointer}
+select{border:1px solid #d5d8dc;border-radius:8px;padding:6px 8px;font-size:14px;background:#fff}
+.wrap{padding:18px 22px}
+.card{background:#fff;border:1px solid #e3e5e8;border-radius:14px;padding:18px}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr}
+.stat{padding:2px 22px;border-left:1px solid #e3e5e8}
+.stat:first-child{border-left:0;padding-left:4px}
+.lbl{font-size:14px;color:#333}
+.big{font-size:24px;font-weight:600;margin-top:6px}
+.big small{font-size:14px;font-weight:400;color:#666}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.bar{height:8px;background:#e5e7eb;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#0f9d6b;border-radius:6px;width:0}
+.pill{background:#e3e8fb;color:#3b4aa8;border-radius:10px;padding:2px 8px;font-size:12px;margin-left:6px}
+.main{display:grid;grid-template-columns:2.4fr 1fr;gap:18px;margin-top:18px}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.chead h2{margin:0;font-size:20px;font-weight:600}
+.nav button{border:1px solid #d5d8dc;background:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wd{text-align:center;font-weight:600;font-size:14px;margin-bottom:2px}
+.day{border:1.5px solid #cfd3d8;border-radius:10px;min-height:66px;padding:7px 9px;cursor:pointer;background:#fff;font-size:14px;overflow:hidden}
+.day.saved{background:#d6f1e1;border-color:#2e9e63}
+.day.future{background:#ececec;border-color:#d9d9d9;color:#aaa;cursor:default}
+.day.today{border:2.5px solid #7db4f5;background:#fff}
+.day .dn{font-size:14px}
+.day .amt{font-size:16px;font-weight:600;text-align:center;margin-top:6px;word-break:break-all}
+.day input{width:100%;border:0;outline:0;font-size:16px;font-weight:600;color:#1d6fd6;text-align:center;margin-top:4px;background:transparent;padding:0}
+.empty{visibility:hidden}
+h3{font-size:20px;margin:0 0 14px;font-weight:600}
+.box{border:1px solid #e3e5e8;border-radius:12px;padding:14px;margin-bottom:16px}
+.sw{position:relative;width:50px;height:26px;background:#0b3d2e;border-radius:14px;cursor:pointer;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;padding-left:8px}
+.sw.off{background:#aaa;padding-left:26px}
+.sw i{position:absolute;right:3px;top:3px;width:20px;height:20px;background:#fff;border-radius:50%}
+.sw.off i{right:auto;left:3px}
+.time{background:#eef1f5;border-radius:6px;padding:3px 8px;font-size:14px}
+.pen{background:none;border:0;cursor:pointer;font-size:16px}
+.wk{margin:12px 0;font-size:14px}
+.badge{background:#d6f1e1;color:#0a6b47;border-radius:10px;padding:2px 8px;font-size:12px;margin-left:8px}
+.btn{width:100%;background:#0b3d2e;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;margin-top:10px}
+.btn2{background:#fff;color:#0b3d2e;border:1px solid #0b3d2e}
+#hist{max-height:200px;overflow:auto;font-size:14px;line-height:1.7}
+input[type=number],input[type=time]{border:1px solid #d5d8dc;border-radius:8px;padding:6px 8px;font-size:14px}
+.day input[type=number]{border:0;padding:0}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr;gap:14px}.stat{border:0;padding:0}.main{grid-template-columns:1fr}.day{min-height:54px;padding:4px}.day .amt{font-size:12px}.day input{font-size:13px}}
+</style></head><body>
+<div class="app">
+<header><h1 id="title"></h1>
+<div class="hr"><select id="lang" onchange="setLang(this.value)">
+<option value="te">తెలుగు</option><option value="hi">हिन्दी</option><option value="en">English</option>
+<option value="ml">മലയാളം</option><option value="kn">ಕನ್ನಡ</option><option value="ta">தமிழ்</option></select>
+<button class="bell" onclick="askNotif()">🔔<b></b></button>
+<div class="avatar" id="avatar" onclick="setName()"></div></div></header>
+
+<div class="wrap">
+<div class="card stats">
+<div class="stat"><div class="lbl" id="lTotal"></div><div class="big" id="total"></div></div>
+<div class="stat"><div class="lbl" id="lMonth"></div><div class="big" id="mtotal"></div></div>
+<div class="stat"><div class="lbl"><span id="lStreak"></span><span class="pill" id="spill"></span></div><div class="big" id="streak"></div></div>
+<div class="stat"><div class="lbl" id="lLeft"></div><div class="big" id="left"></div></div>
+</div>
+
+<div class="main">
+<div class="card">
+<div class="chead"><div style="display:flex;align-items:center;gap:12px"><h2 id="mname"></h2>
+<span class="nav"><button onclick="go(-1)">&lt;</button><button onclick="go(1)">&gt;</button></span></div>
+<span id="today" style="font-size:14px"></span></div>
+<div class="grid" id="wds"></div>
+<div class="grid" id="cal" style="margin-top:8px"></div>
+</div>
+
+<div>
+<div class="card">
+<h3 id="lNotif"></h3>
+<div class="box">
+<div class="row" style="align-items:center"><b id="lRem"></b><div class="sw" id="sw" onclick="toggleRem()"><span id="swt">ON</span><i></i></div></div>
+<div style="margin-top:10px"><span class="time" id="timeTxt"></span>
+<button class="pen" onclick="editTime()">✏️</button>
+<input type="time" id="remTime" style="display:none" onchange="setTime(this.value)"></div>
+<div style="margin-top:12px;font-size:14px"><span id="lTarget"></span><br>
+<input type="number" id="target" min="0" onchange="setTarget(this.value)" style="width:120px;margin-top:4px"></div>
+</div>
+<b id="lWeekly" style="font-size:15px"></b>
+<div id="weeks"></div>
+<button class="btn" id="todayBtn" onclick="addDay(new Date())"></button>
+<button class="btn btn2" id="shareBtn" onclick="share()"></button>
+</div>
+<div class="card" style="margin-top:18px"><h3 id="lHist"></h3><div id="hist"></div></div>
+</div>
+</div></div></div>
+
+<script>
+const T={
+en:{title:"365-Day Savings Challenge — 2027",total:"Total Saved",prog:"Progress",saved:"saved this month",streak:"Current Streak",left:"Days Remaining",days:"Days",notif:"Notifications & Targets",rem:"Daily Reminder",target:"Daily Target (₹)",weekly:"Weekly Target Tracking",week:"Week",badge:"Badge",hist:"History",start:"Start Saving Today",share:"Share",ask:"Amount saved (₹). 0 = remove",msg:"Time to save today!",name:"Your initials",on:"ON",off:"OFF"},
+te:{title:"365 రోజుల పొదుపు ఛాలెంజ్ — 2027",total:"మొత్తం పొదుపు",prog:"ప్రోగ్రెస్",saved:"ఈ నెలలో పొదుపు",streak:"ప్రస్తుత వరుస",left:"మిగిలిన రోజులు",days:"రోజులు",notif:"నోటిఫికేషన్లు & టార్గెట్లు",rem:"రోజువారీ రిమైండర్",target:"రోజువారీ టార్గెట్ (₹)",weekly:"వారపు టార్గెట్ ట్రాకింగ్",week:"వారం",badge:"బ్యాడ్జ్",hist:"హిస్టరీ",start:"ఈ రోజు పొదుపు చేయండి",share:"షేర్ చేయండి",ask:"పొదుపు చేసిన మొత్తం (₹). 0 = తీసివేయి",msg:"ఈ రోజు పొదుపు చేసే సమయం!",name:"మీ అక్షరాలు",on:"ON",off:"OFF"},
+hi:{title:"365 दिन बचत चैलेंज — 2027",total:"कुल बचत",prog:"प्रगति",saved:"इस महीने बचाए",streak:"मौजूदा स्ट्रीक",left:"बाकी दिन",days:"दिन",notif:"नोटिफिकेशन और लक्ष्य",rem:"रोज़ाना रिमाइंडर",target:"दैनिक लक्ष्य (₹)",weekly:"साप्ताहिक लक्ष्य ट्रैकिंग",week:"सप्ताह",badge:"बैज",hist:"इतिहास",start:"आज बचत करें",share:"शेयर करें",ask:"बचाई गई राशि (₹). 0 = हटाएं",msg:"आज बचत करने का समय!",name:"आपके अक्षर",on:"ON",off:"OFF"},
+ml:{title:"365 ദിവസ സമ്പാദ്യ ചലഞ്ച് — 2027",total:"ആകെ സമ്പാദ്യം",prog:"പുരോഗതി",saved:"ഈ മാസം സമ്പാദിച്ചത്",streak:"നിലവിലെ സ്ട്രീക്ക്",left:"ബാക്കി ദിവസങ്ങൾ",days:"ദിവസം",notif:"അറിയിപ്പുകളും ലക്ഷ്യങ്ങളും",rem:"ദിവസേനയുള്ള ഓർമ്മപ്പെടുത്തൽ",target:"ദിവസ ലക്ഷ്യം (₹)",weekly:"പ്രതിവാര ലക്ഷ്യ ട്രാക്കിംഗ്",week:"ആഴ്ച",badge:"ബാഡ്ജ്",hist:"ചരിത്രം",start:"ഇന്ന് സമ്പാദിക്കൂ",share:"ഷെയർ ചെയ്യൂ",ask:"സമ്പാദിച്ച തുക (₹). 0 = നീക്കുക",msg:"ഇന്ന് സമ്പാദിക്കാനുള്ള സമയം!",name:"നിങ്ങളുടെ അക്ഷരങ്ങൾ",on:"ON",off:"OFF"},
+kn:{title:"365 ದಿನಗಳ ಉಳಿತಾಯ ಚಾಲೆಂಜ್ — 2027",total:"ಒಟ್ಟು ಉಳಿತಾಯ",prog:"ಪ್ರಗತಿ",saved:"ಈ ತಿಂಗಳು ಉಳಿಸಿದ್ದು",streak:"ಪ್ರಸ್ತುತ ಸ್ಟ್ರೀಕ್",left:"ಉಳಿದ ದಿನಗಳು",days:"ದಿನ",notif:"ಅಧಿಸೂಚನೆಗಳು ಮತ್ತು ಗುರಿಗಳು",rem:"ದೈನಂದಿನ ಜ್ಞಾಪನೆ",target:"ದೈನಂದಿನ ಗುರಿ (₹)",weekly:"ವಾರದ ಗುರಿ ಟ್ರ್ಯಾಕಿಂಗ್",week:"ವಾರ",badge:"ಬ್ಯಾಡ್ಜ್",hist:"ಇತಿಹಾಸ",start:"ಇಂದು ಉಳಿಸಿ",share:"ಹಂಚಿಕೊಳ್ಳಿ",ask:"ಉಳಿಸಿದ ಮೊತ್ತ (₹). 0 = ತೆಗೆಯಿರಿ",msg:"ಇಂದು ಉಳಿತಾಯ ಮಾಡುವ ಸಮಯ!",name:"ನಿಮ್ಮ ಅಕ್ಷರಗಳು",on:"ON",off:"OFF"},
+ta:{title:"365 நாள் சேமிப்பு சவால் — 2027",total:"மொத்த சேமிப்பு",prog:"முன்னேற்றம்",saved:"இந்த மாதம் சேமித்தது",streak:"தற்போதைய தொடர்",left:"மீதமுள்ள நாட்கள்",days:"நாட்கள்",notif:"அறிவிப்புகள் & இலக்குகள்",rem:"தினசரி நினைவூட்டல்",target:"தினசரி இலக்கு (₹)",weekly:"வாராந்திர இலக்கு",week:"வாரம்",badge:"பேட்ஜ்",hist:"வரலாறு",start:"இன்று சேமியுங்கள்",share:"பகிர்",ask:"சேமித்த தொகை (₹). 0 = நீக்கு",msg:"இன்று சேமிக்க வேண்டிய நேரம்!",name:"உங்கள் எழுத்துகள்",on:"ON",off:"OFF"}};
+
+let D=JSON.parse(localStorage.getItem("sv27b")||'{"e":{},"t":0,"r":true,"time":"20:00","lang":"te","name":"RK"}');
+const now0=new Date();
+let vm=now0.getFullYear()===2027?now0.getMonth():0;
+const DAY=864e5;
+const pad=n=>String(n).padStart(2,"0");
+const key=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const short=n=>{
+  if(n>=10000000) return "₹"+(+(n/10000000).toFixed(2))+"Cr";
+  if(n>=100000) return "₹"+(+(n/100000).toFixed(2))+"L";
+  if(n>=10000) return "₹"+(+(n/1000).toFixed(1))+"K";
+  return inr(n);
+};
+const tx=()=>T[D.lang];
+const save=()=>localStorage.setItem("sv27b",JSON.stringify(D));
+const $=id=>document.getElementById(id);
+const sameDay=(a,b)=>key(a)===key(b);
+
+function commit(d,v){
+  const n=parseInt(v,10), k=key(d);
+  if(isNaN(n)||n<=0) delete D.e[k]; else D.e[k]=n;
+  save(); render();
+}
+function addDay(d){
+  if(d.getFullYear()!==2027) return;
+  const v=prompt(tx().ask,D.e[key(d)]||"");
+  if(v!==null) commit(d,v);
+}
+function go(n){vm=Math.min(11,Math.max(0,vm+n));render();}
+function setLang(l){D.lang=l;save();render();}
+function toggleRem(){D.r=!D.r;save();if(D.r)askNotif();render();}
+function editTime(){const i=$("remTime");i.value=D.time;i.style.display="inline-block";}
+function setTime(v){if(v){D.time=v;save();}$("remTime").style.display="none";render();}
+function setTarget(v){D.t=+v||0;save();render();}
+function setName(){const v=prompt(tx().name,D.name);if(v){D.name=v.slice(0,3).toUpperCase();save();render();}}
+function askNotif(){if("Notification" in window&&Notification.permission==="default")Notification.requestPermission();}
+function share(){
+  const vals=Object.values(D.e), total=vals.reduce((a,b)=>a+b,0);
+  const s=tx().title+"\n"+tx().total+": "+inr(total)+" ("+vals.length+" "+tx().days+")";
+  if(navigator.share) navigator.share({text:s}); else {navigator.clipboard.writeText(s);alert(s);}
+}
+function fmt12(t){const[h,m]=t.split(":").map(Number);return(h%12||12)+":"+pad(m)+" "+(h>=12?"PM":"AM");}
+
+function render(){
+  const t=tx(), now=new Date(), loc=D.lang+"-IN";
+  const view=new Date(2027,vm,1);
+  document.documentElement.lang=D.lang; $("lang").value=D.lang;
+  $("title").textContent=t.title; $("avatar").textContent=D.name;
+  $("lTotal").textContent=t.total; $("lStreak").textContent=t.streak; $("lLeft").textContent=t.left;
+  $("lNotif").textContent=t.notif; $("lRem").textContent=t.rem; $("lTarget").textContent=t.target;
+  $("lWeekly").textContent=t.weekly; $("lHist").textContent=t.hist; $("shareBtn").textContent=t.share;
+  $("todayBtn").textContent=t.start;
+  $("today").textContent=now.toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"});
+  $("swt").textContent=D.r?t.on:t.off; $("sw").className="sw"+(D.r?"":" off");
+  $("timeTxt").textContent=fmt12(D.time); $("target").value=D.t||"";
+
+  const vals=Object.values(D.e), total=vals.reduce((a,b)=>a+b,0);
+  $("total").innerHTML=inr(total)+" <small>"+vals.length+" "+t.days+"</small>";
+  const mn=view.toLocaleDateString(loc,{month:"long"});
+  $("lMonth").textContent=mn+" "+t.prog;
+  let m=0,mc=0; for(const k in D.e) if(k.startsWith("2027-"+pad(vm+1))){m+=D.e[k];mc++;}
+  $("mtotal").innerHTML=inr(m)+" <small>"+mc+" "+t.days+"</small>";
+  let s=0,c=new Date(now); if(!D.e[key(c)]) c.setDate(c.getDate()-1);
+  while(D.e[key(c)]){s++;c.setDate(c.getDate()-1);}
+  $("streak").textContent=s+" "+t.days; $("spill").textContent=s+" "+t.days;
+  const rem=Math.ceil((new Date(2027,11,31,23,59,59)-now)/DAY);
+  $("left").textContent=Math.max(0,Math.min(365,rem))+" "+t.days;
+
+  $("mname").textContent=view.toLocaleDateString(loc,{month:"long",year:"numeric"});
+  $("wds").innerHTML=""; for(let i=0;i<7;i++){const d=new Date(2027,0,3+i);$("wds").innerHTML+='<div class="wd">'+d.toLocaleDateString(loc,{weekday:"short"})+'</div>';}
+  const cal=$("cal"); cal.innerHTML="";
+  const first=view.getDay(), n=new Date(2027,vm+1,0).getDate();
+  for(let i=0;i<first;i++) cal.innerHTML+='<div class="empty"></div>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(2027,vm,d), k=key(dt), isToday=sameDay(dt,now), future=dt>now&&!isToday;
+    const el=document.createElement("div");
+    el.className="day"+(D.e[k]?" saved":"")+(future?" future":"")+(isToday?" today":"");
+    const amt=D.e[k]||"";
+    if(isToday){
+      el.innerHTML='<div class="dn">'+d+'</div><input type="number" placeholder="₹" value="'+amt+'">';
+      const inp=el.querySelector("input");
+      inp.onkeydown=e=>{if(e.key==="Enter")commit(dt,inp.value);};
+      inp.onchange=()=>commit(dt,inp.value);
+    } else {
+      el.innerHTML='<div class="dn">'+d+'</div><div class="amt">'+(D.e[k]?short(D.e[k])+" ✓":"+")+'</div>';
+      if(!future) el.onclick=()=>addDay(dt);
+    }
+    cal.appendChild(el);
+  }
+
+  let wh="";
+  const ms=new Date(2027,vm,1), me=new Date(2027,vm+1,0);
+  for(let w=1;w<=53;w++){
+    const st=new Date(2027,0,1+7*(w-1)); const en=new Date(2027,0,7*w);
+    if(en<ms||st>me) continue;
+    let sv=0,cnt=0;
+    for(let x=new Date(st);x<=en&&x.getFullYear()===2027;x.setDate(x.getDate()+1)){sv+=D.e[key(x)]||0;cnt++;}
+    const tg=(D.t||0)*cnt, pc=tg?Math.min(100,sv/tg*100):0, done=tg>0&&sv>=tg;
+    wh+='<div class="wk"><div class="row"><span>'+t.week+' '+w+': '+inr(sv)+' / '+inr(tg)+(done?'<span class="badge">'+t.badge+' ✓</span>':'')+'</span><span>'+Math.round(pc)+'%</span></div><div class="bar"><i style="width:'+pc+'%"></i></div></div>';
+  }
+  $("weeks").innerHTML=wh;
+  $("hist").innerHTML=Object.keys(D.e).sort().reverse().map(k=>k+" — <b>"+inr(D.e[k])+"</b>").join("<br>");
+}
+setInterval(()=>{
+  const n=new Date(), hm=pad(n.getHours())+":"+pad(n.getMinutes());
+  if(D.r&&hm===D.time&&!D.e[key(n)]&&D.lastN!==key(n)&&"Notification" in window&&Notification.permission==="granted"){
+    new Notification(tx().title,{body:tx().msg}); D.lastN=key(n); save();
+  }
+},30000);
+render();
+</script></body></html>
